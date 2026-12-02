@@ -37,7 +37,7 @@
         .card {
             background: var(--card);
             border-radius: 16px;
-            padding: 24px;
+            padding: 22px;
             margin-bottom: 16px;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
             border: 1px solid var(--border);
@@ -45,13 +45,12 @@
 
         header {
             text-align: center;
-            padding-bottom: 4px;
         }
 
         h1 {
             font-size: 24px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .subtitle {
@@ -80,38 +79,32 @@
             text-align: center;
         }
 
-        .services-list {
+        .list {
             list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
             font-size: 14px;
         }
 
-        .services-list li {
-            padding-left: 20px;
-            position: relative;
+        .list li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
         }
 
-        .services-list li::before {
-            content: "•";
-            color: var(--primary);
-            font-weight: bold;
-            position: absolute;
-            left: 4px;
+        .list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
         .steps {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
+            font-size: 14px;
         }
 
-        .step-item {
+        .step {
             display: flex;
             align-items: flex-start;
-            gap: 12px;
-            font-size: 14px;
+            gap: 10px;
         }
 
         .step-num {
@@ -123,10 +116,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             flex-shrink: 0;
-            margin-top: 2px;
+            margin-top: 1px;
         }
 
         .about-text {
@@ -223,21 +216,13 @@
             text-align: center;
             font-size: 14px;
             color: var(--muted);
-            padding-bottom: 10px;
+            padding: 6px 0 16px;
         }
 
         .contacts a {
             color: var(--primary);
             text-decoration: none;
             font-weight: 500;
-        }
-
-        .contact-links {
-            margin-top: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            align-items: center;
         }
     </style>
 </head>
@@ -248,13 +233,13 @@
     <div class="card">
         <header>
             <h1>Ремонт цифровой техники</h1>
-            <p class="subtitle">Аккуратная диагностика и ремонт без поездки в город</p>
+            <p class="subtitle">Быстро, аккуратно и честно</p>
         </header>
     </div>
 
     <!-- Что чиню -->
     <div class="card">
-        <h2>С какой техникой работаю:</h2>
+        <h2>С чем я могу помочь:</h2>
         <div class="grid">
             <div class="service-item">🖥️ Стационарные ПК</div>
             <div class="service-item">💻 Ноутбуки</div>
@@ -265,18 +250,17 @@
 
     <!-- Частые услуги -->
     <div class="card">
-        <h2>Частые услуги:</h2>
-        <ul class="services-list">
-            <li>Чистка ПК и ноутбуков от пыли, замена термопасты</li>
-            <li>Установка и настройка Windows, драйверов и программ</li>
-            <li>Ускорение работы компьютера, помощь с апгрейдом и сборкой</li>
-            <li>Настройка смартфонов и планшетов, перенос данных</li>
-            <li>Модульный ремонт (замена аккумуляторов, разъёмов, экранов)</li>
+        <h2>Частые услуги</h2>
+        <ul class="list">
+            <li>🧹 Чистка от пыли и замена термопасты (если греется и шумит)</li>
+            <li>🪟 Установка и настройка Windows, драйверов и программ</li>
+            <li>🔋 Замена аккумулятора, экрана или разъёма зарядки</li>
+            <li>⚙️ Сборка, апгрейд ПК и помощь с настройкой телефона</li>
         </ul>
     </div>
 
     <!-- Форма заявки -->
-    <div class="card" id="order-form-card">
+    <div class="card">
         <h2>Оставить заявку на ремонт</h2>
         <form id="repairForm">
             <div class="form-group">
@@ -292,6 +276,7 @@
             <div class="form-group">
                 <label for="deviceType">Выберите устройство</label>
                 <select id="deviceType" name="Устройство" required>
+                    <option value="" disabled selected>Нажмите, чтобы выбрать...</option>
                     <option value="Стационарный ПК">Стационарный ПК</option>
                     <option value="Ноутбук">Ноутбук</option>
                     <option value="Смартфон">Смартфон</option>
@@ -306,7 +291,7 @@
 
             <div class="form-group">
                 <label for="problem">Опишите проблему</label>
-                <textarea id="problem" name="Описание_проблемы" placeholder="Например: ноутбук сильно греется и шумит, или нужно переустановить Windows" required></textarea>
+                <textarea id="problem" name="Описание_проблемы" placeholder="Например: компьютер сильно шумит и выключается в играх" required></textarea>
             </div>
 
             <button type="submit" id="submitBtn">Отправить заявку</button>
@@ -316,19 +301,19 @@
 
     <!-- Как я работаю -->
     <div class="card">
-        <h2>Как я работаю:</h2>
+        <h2>Как я работаю</h2>
         <div class="steps">
-            <div class="step-item">
+            <div class="step">
                 <div class="step-num">1</div>
-                <div><strong>Оставляете заявку</strong> — заполняете форму выше за полминуты.</div>
+                <div>Вы оставляете заявку на сайте, указав телефон и суть поломки.</div>
             </div>
-            <div class="step-item">
+            <div class="step">
                 <div class="step-num">2</div>
-                <div><strong>Созваниваемся</strong> — я перезваниваю на указанный номер и уточняю детали поломки.</div>
+                <div>Я перезваниваю вам, чтобы уточнить детали и договориться о встрече.</div>
             </div>
-            <div class="step-item">
+            <div class="step">
                 <div class="step-num">3</div>
-                <div><strong>Диагностика и ремонт</strong> — проверяю устройство, называю точную стоимость и привожу в порядок.</div>
+                <div>Провожу диагностику, называю точную стоимость и делаю ремонт.</div>
             </div>
         </div>
     </div>
@@ -338,17 +323,17 @@
         <h2>Немного обо мне</h2>
         <div class="about-text">
             <p>Привет! Меня зовут Семён, мне 13 лет, и я частный мастер по ремонту современной техники. В свободное время я постоянно прокачиваю навыки в железе и написании кода (кстати, этот сайт я тоже сделал сам).</p>
-            <p>Помогу с ПК, ноутбуками, смартфонами и планшетами: почищу от пыли, заменю термопасту, переустановлю систему, помогу с настройкой или мелким модульным ремонтом. Берусь только за те задачи, в которых уверен на 100%, и всегда честно скажу, если поломка требует сложного сервисного оборудования.</p>
+            <p>Берусь только за те задачи, в которых уверен на 100%, и всегда честно скажу, если ремонт невыгоден или требует сложного сервисного оборудования.</p>
         </div>
     </div>
 
     <!-- Контакты -->
     <div class="contacts">
-        <p>Мои контакты для связи:</p>
-        <div class="contact-links">
-            <span>📞 <a href="tel:+79990000000">+7 (999) 000-00-00</a></span>
-            <span>✉️ <a href="mailto:motosuzuki666@gmail.com">motosuzuki666@gmail.com</a></span>
-        </div>
+        <p>Есть срочный вопрос? Звоните или пишите на почту:</p>
+        <p style="margin-top: 6px;">
+            📞 <a href="tel:+79990000000">+7 (999) 000-00-00</a> • 
+            ✉️ <a href="mailto:motosuzuki666@gmail.com">motosuzuki666@gmail.com</a>
+        </p>
     </div>
 </div>
 
@@ -357,7 +342,8 @@
     const submitBtn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMsg');
 
-    const YOUR_EMAIL = "motosuzuki666@gmail.com";
+    // ВСТАВЬ СЮДА КЛЮЧ, КОТОРЫЙ ПРИШЁЛ НА ПОЧТУ ОТ WEB3FORMS
+    const ACCESS_KEY = "ТВОЙ_КЛЮЧ_ИЗ_ПИСЬМА";
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -368,22 +354,22 @@
         statusMsg.textContent = "";
 
         const formData = new FormData(form);
-        formData.append("_subject", "Новая заявка на ремонт с сайта!");
-        formData.append("_template", "table");
-        formData.append("_captcha", "false");
+        formData.append("access_key", ACCESS_KEY);
+        formData.append("subject", "Новая заявка на ремонт с сайта!");
+        formData.append("from_name", "Сайт ремонта (Семён)");
 
-        fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL}`, {
+        fetch("https://api.web3forms.com/submit", {
             method: "POST",
             body: formData
         })
         .then(response => response.json())
         .then(data => {
-            if (data.success === "true" || data.success === true) {
-                statusMsg.textContent = "✅ Заявка отправлена! Семён скоро перезвонит вам.";
+            if (data.success) {
+                statusMsg.textContent = "✅ Заявка отправлена! Я скоро перезвоню вам.";
                 statusMsg.classList.add("success");
                 form.reset();
             } else {
-                throw new Error("Ошибка отправки");
+                throw new Error(data.message || "Ошибка");
             }
         })
         .catch(error => {
@@ -398,4 +384,4 @@
 </script>
 
 </body>
-                  </html>
+</html>
