@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Частный ремонт техники — Семён</title>
+    <style>
+        :root {
+            --bg: #f4f6f8;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --border: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            padding: 20px 15px;
+        }
+
+        .container {
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 4px;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        h2 {
+            font-size: 18px;
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .service-item {
+            background: var(--bg);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .services-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .services-list li {
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .services-list li::before {
+            content: "•";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 4px;
+        }
+
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .step-num {
+            background: var(--primary);
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .about-text {
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .about-text p + p {
+            margin-top: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .optional {
+            color: var(--muted);
+            font-weight: 400;
+            font-size: 12px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #fff;
+            color: var(--text);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button:disabled {
+            background-color: var(--muted);
+            cursor: not-allowed;
+        }
+
+        .status-msg {
+            display: none;
+            margin-top: 14px;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .status-msg.success {
+            display: block;
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-msg.error {
+            display: block;
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .contacts {
+            text-align: center;
+            font-size: 14px;
+            color: var(--muted);
+            padding-bottom: 10px;
+        }
+
+        .contacts a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-links {
+            margin-top: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Шапка -->
+    <div class="card">
+        <header>
+            <h1>Ремонт цифровой техники</h1>
+            <p class="subtitle">Аккуратная диагностика и ремонт без поездки в город</p>
+        </header>
+    </div>
+
+    <!-- Что чиню -->
+    <div class="card">
+        <h2>С какой техникой работаю:</h2>
+        <div class="grid">
+            <div class="service-item">🖥️ Стационарные ПК</div>
+            <div class="service-item">💻 Ноутбуки</div>
+            <div class="service-item">📱 Смартфоны</div>
+            <div class="service-item">📟 Планшеты</div>
+        </div>
+    </div>
+
+    <!-- Частые услуги -->
+    <div class="card">
+        <h2>Частые услуги:</h2>
+        <ul class="services-list">
+            <li>Чистка ПК и ноутбуков от пыли, замена термопасты</li>
+            <li>Установка и настройка Windows, драйверов и программ</li>
+            <li>Ускорение работы компьютера, помощь с апгрейдом и сборкой</li>
+            <li>Настройка смартфонов и планшетов, перенос данных</li>
+            <li>Модульный ремонт (замена аккумуляторов, разъёмов, экранов)</li>
+        </ul>
+    </div>
+
+    <!-- Форма заявки -->
+    <div class="card" id="order-form-card">
+        <h2>Оставить заявку на ремонт</h2>
+        <form id="repairForm">
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="Имя" placeholder="Например: Алексей" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Номер телефона</label>
+                <input type="tel" id="phone" name="Телефон" placeholder="+7 (999) 000-00-00" required>
+            </div>
+
+            <div class="form-group">
+                <label for="deviceType">Выберите устройство</label>
+                <select id="deviceType" name="Устройство" required>
+                    <option value="Стационарный ПК">Стационарный ПК</option>
+                    <option value="Ноутбук">Ноутбук</option>
+                    <option value="Смартфон">Смартфон</option>
+                    <option value="Планшет">Планшет</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Почта <span class="optional">(необязательно)</span></label>
+                <input type="email" id="email" name="Почта" placeholder="example@mail.ru">
+            </div>
+
+            <div class="form-group">
+                <label for="problem">Опишите проблему</label>
+                <textarea id="problem" name="Описание_проблемы" placeholder="Например: ноутбук сильно греется и шумит, или нужно переустановить Windows" required></textarea>
+            </div>
+
+            <button type="submit" id="submitBtn">Отправить заявку</button>
+            <div id="statusMsg" class="status-msg"></div>
+        </form>
+    </div>
+
+    <!-- Как я работаю -->
+    <div class="card">
+        <h2>Как я работаю:</h2>
+        <div class="steps">
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div><strong>Оставляете заявку</strong> — заполняете форму выше за полминуты.</div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div><strong>Созваниваемся</strong> — я перезваниваю на указанный номер и уточняю детали поломки.</div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div><strong>Диагностика и ремонт</strong> — проверяю устройство, называю точную стоимость и привожу в порядок.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Обо мне -->
+    <div class="card">
+        <h2>Немного обо мне</h2>
+        <div class="about-text">
+            <p>Привет! Меня зовут Семён, мне 13 лет, и я частный мастер по ремонту современной техники. В свободное время я постоянно прокачиваю навыки в железе и написании кода (кстати, этот сайт я тоже сделал сам).</p>
+            <p>Помогу с ПК, ноутбуками, смартфонами и планшетами: почищу от пыли, заменю термопасту, переустановлю систему, помогу с настройкой или мелким модульным ремонтом. Берусь только за те задачи, в которых уверен на 100%, и всегда честно скажу, если поломка требует сложного сервисного оборудования.</p>
+        </div>
+    </div>
+
+    <!-- Контакты -->
+    <div class="contacts">
+        <p>Мои контакты для связи:</p>
+        <div class="contact-links">
+            <span>📞 <a href="tel:+79990000000">+7 (999) 000-00-00</a></span>
+            <span>✉️ <a href="mailto:motosuzuki666@gmail.com">motosuzuki666@gmail.com</a></span>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('repairForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    const YOUR_EMAIL = "motosuzuki666@gmail.com";
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Отправляем...";
+        statusMsg.className = "status-msg";
+        statusMsg.textContent = "";
+
+        const formData = new FormData(form);
+        formData.append("_subject", "Новая заявка на ремонт с сайта!");
+        formData.append("_template", "table");
+        formData.append("_captcha", "false");
+
+        fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL}`, {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success === "true" || data.success === true) {
+                statusMsg.textContent = "✅ Заявка отправлена! Семён скоро перезвонит вам.";
+                statusMsg.classList.add("success");
+                form.reset();
+            } else {
+                throw new Error("Ошибка отправки");
+            }
+        })
+        .catch(error => {
+            statusMsg.textContent = "❌ Не удалось отправить. Попробуйте позвонить по номеру ниже.";
+            statusMsg.classList.add("error");
+        })
+        .finally(() => {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Отправить заявку";
+        });
+    });
+</script>
+
+</body>
+</html>
